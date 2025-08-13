@@ -1,0 +1,63 @@
+---
+
+---
+<nav class="navbar">
+        <div class="container">
+        <a href="/" class="logo">My Logo</a>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/src/components/AboutMe">About</a></li>
+            <li><a href="/teck-stack">Tech Stack</a></li>
+            <li><a href="/projects">Projects</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/resume">Resume</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+        </div>
+</nav>
+
+<style>
+    .navbar {
+        font-size: 1.2rem;
+        padding-inline: 10rem;
+        padding-block: 2rem;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        backdrop-filter: blur(5px);
+
+    }
+    .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .logo {
+        color: white;
+        text-decoration: none;
+        font-size: 1.5rem;
+    }
+    .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 1.6rem;
+    }
+    .nav-links a {
+        font-family: "Noto Sans", monospace;
+        color: lightgray;
+        text-decoration: none;
+        display: inline-block; /* Important pour appliquer transform */
+        transition: font-size 0.3s ease, transform 0.3s ease;
+        &:hover {
+            color: white;
+            transform: scale(1.1);
+        }
+    }
+    @media (max-width: 768px) {
+       .nav-links{
+           display: none;
+       }
+
+
+    }
+</style>
