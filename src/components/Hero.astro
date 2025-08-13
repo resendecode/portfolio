@@ -1,0 +1,60 @@
+---
+
+---
+<div class="hero">
+    <div class="hero-text">
+        <h3>Hi!
+           <br/>
+            My name is
+            <br/>
+            <span id="name">Gabriel Resende</span>
+            <br/>
+            and I'm a web developer!</h3>
+    </div>
+    <img src="/steamface.PNG" alt="image"/>
+</div>
+
+<style lang="scss">
+    .hero {
+        margin-top: 15rem;
+        font-family: 'JetBrains Mono', monospace;
+        justify-content: space-evenly;
+        display: flex;
+        align-items: center;
+        color: lightgray;
+        font-size: 2.4em;
+        h3 {
+            margin: 0;
+            line-height: 1.2;
+            font-weight: 400;
+            #name {
+                background-image: linear-gradient(
+                            to right,
+                            #00ffff, /* cyan */
+                            #196dd4, /* bleu */
+            );
+                background-clip: text;
+                -webkit-background-clip: text;
+                color: transparent;
+                font-weight: 900;
+                font-family: Ubuntu, monospace;
+                display: inline-block; /* nécessaire pour que le gradient s'applique correctement */
+          }
+        }
+    }
+
+    img{
+        width: 15%;
+        height: auto;
+        border-radius: 50%;
+    }
+    @media (max-width: 768px) {
+        .hero {
+            flex-direction: column-reverse;
+            text-align: center;
+        }
+        img {
+            width: 50%;
+        }
+    }
+</style>
