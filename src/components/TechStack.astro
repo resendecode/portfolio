@@ -1,3 +1,66 @@
 ---
 
 ---
+<div class="tech-stack">
+    <h2>My Tech Stack</h2>
+    <p>
+        I have experience with a variety of technologies, such as:
+    </p>
+
+    <div class="tech-icons">
+        <img class="tech-icon" src="/icons/angular.svg" alt="angular" />
+        <img class="tech-icon" src="/icons/bootstrap.svg" alt="bootstrap" />
+        <img class="tech-icon" src="/icons/github.svg" alt="github" />
+        <img class="tech-icon" src="/icons/java.svg" alt="java"/>
+        <img class="tech-icon" src="/icons/springboot.svg" alt="springboot" />
+        <img class="tech-icon" src="/icons/mysql.svg" alt="mysql" />
+        <img class="tech-icon" src="/icons/typescript.svg" alt="typescript" />
+        <img class="tech-icon" src="/icons/vim.svg" alt="vim" />
+
+    </div>
+    <p>
+        More are to be added soon :)
+    </p>
+</div>
+<style lang="scss">
+    .tech-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 11rem;
+        font-family: 'JetBrains Mono', monospace;
+        color: lightgray;
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Ubuntu', monospace;
+            font-weight: 700;
+            color: lightgray;
+        }
+        p {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+    }
+
+    .tech-icons {
+        display: grid;
+        grid-template-columns: repeat(4, 2fr);
+        gap: 2rem;
+        margin-top: 4rem;
+        margin-bottom: 4rem;
+        max-width: 500px;
+        width: 100%;
+
+        .tech-icon {
+            margin: 0 auto;
+            width: 80px;
+            height: 80px;
+            transition: transform 0.3s ease;
+
+            &:hover {
+                transform: scale(1.1);
+            }
+        }
+    }
+</style>
