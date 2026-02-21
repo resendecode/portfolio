@@ -19,7 +19,7 @@ const icons = [
     <div class="tech-icons">
         {icons.map(icon => (
             <img class="tech-icon"
-                 src={`${import.meta.env.BASE_URL}${icon.src.startsWith('/') ? icon.src.slice(1) : icon.src}`}
+                 src={`${import.meta.env.BASE_URL}${icon.src}`}
                  alt={icon.alt}
             />
         ))
