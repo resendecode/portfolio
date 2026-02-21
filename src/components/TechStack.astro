@@ -1,5 +1,14 @@
 ---
-
+const icons = [
+    { src: '/icons/angular.svg', alt: 'angular' },
+    { src: '/icons/bootstrap.svg', alt: 'bootstrap' },
+    { src: '/icons/github.svg', alt: 'github' },
+    { src: '/icons/java.svg', alt: 'java' },
+    { src: '/icons/springboot.svg', alt: 'springboot' },
+    { src: '/icons/mysql.svg', alt: 'mysql' },
+    { src: '/icons/typescript.svg', alt: 'typescript' },
+    { src: '/icons/vim.svg', alt: 'vim' },
+];
 ---
 <div class="tech-stack">
     <h2>My Tech Stack</h2>
@@ -8,15 +17,13 @@
     </p>
 
     <div class="tech-icons">
-        <img class="tech-icon" src="/icons/angular.svg" alt="angular" />
-        <img class="tech-icon" src="/icons/bootstrap.svg" alt="bootstrap" />
-        <img class="tech-icon" src="/icons/github.svg" alt="github" />
-        <img class="tech-icon" src="/icons/java.svg" alt="java"/>
-        <img class="tech-icon" src="/icons/springboot.svg" alt="springboot" />
-        <img class="tech-icon" src="/icons/mysql.svg" alt="mysql" />
-        <img class="tech-icon" src="/icons/typescript.svg" alt="typescript" />
-        <img class="tech-icon" src="/icons/vim.svg" alt="vim" />
-
+        {icons.map(icon => (
+            <img class="tech-icon"
+                 src={`${import.meta.env.BASE_URL}${icon.src.startsWith('/') ? icon.src.slice(1) : icon.src}`}
+                 alt={icon.alt}
+            />
+        ))
+        }
     </div>
     <p>
         More are to be added soon :)
