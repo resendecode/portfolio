@@ -1,3 +1,114 @@
 ---
+import ProjectCard from './ProjectCard.astro';
 
+const projects = [
+  {
+    title: "Portfolio",
+    description: "My personal portfolio website built with Astro and deployed on GitHub Pages.",
+    url: "https://github.com/resendecode/portfolio",
+    language: "Astro",
+    stars: 12
+  },
+  {
+    title: "EcoTracker",
+    description: "A mobile application to track carbon footprint using React Native.",
+    url: "https://github.com/resendecode/ecotracker",
+    language: "TypeScript",
+    stars: 8
+  },
+  {
+    title: "TaskMaster",
+    description: "A collaborative task management tool with real-time updates using Socket.io.",
+    url: "https://github.com/resendecode/taskmaster",
+    language: "JavaScript",
+    stars: 24
+  },
+  {
+    title: "WeatherStation",
+    description: "IoT project collecting weather data using ESP32 and displaying it on a dashboard.",
+    url: "https://github.com/resendecode/weather-station",
+    language: "C++",
+    stars: 5
+  },
+  {
+    title: "AlgoVisualizer",
+    description: "A web app to visualize sorting and pathfinding algorithms.",
+    url: "https://github.com/resendecode/algo-visualizer",
+    language: "React",
+    stars: 45
+  },
+  {
+    title: "SpringShop",
+    description: "E-commerce backend REST API built with Spring Boot and PostgreSQL.",
+    url: "https://github.com/resendecode/spring-shop",
+    language: "Java",
+    stars: 18
+  }
+];
 ---
+
+<div class="projects-container">
+    <h2>Projects</h2>
+    <p>Here are some of the projects I took part in:</p>
+    <div class="projects-grid">
+        {projects.map((project) => (
+            <ProjectCard
+                title={project.title}
+                description={project.description}
+                url={project.url}
+                language={project.language}
+                stars={project.stars}
+            />
+        ))}
+    </div>
+</div>
+
+<style lang="scss">
+  .projects-container {
+    /* Fix centering issues */
+    width: 100%;
+    padding: 5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    color: lightgray;
+    max-width: 1000px;
+    margin: 0 auto;
+
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      font-family: 'Ubuntu', monospace;
+      font-weight: 700;
+      color: lightgray;
+    }
+
+    p {
+      font-size: 1.5rem;
+      margin-bottom: 4rem;
+      text-align: center;
+    }
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4rem;
+    width: 100%;
+    /* Ensure the grid items are centered if they don't fill the row perfectly */
+    justify-content: center;
+  }
+
+  @media (max-width: 1024px) {
+    .projects-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
