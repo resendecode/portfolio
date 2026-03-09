@@ -1,5 +1,5 @@
 ---
-const { title, description, url, language, stars } = Astro.props;
+const { title, description, url, language, stars, color = '#ffff00' } = Astro.props;
 ---
 
 <a href={url} target="_blank" rel="noopener noreferrer" class="card">
@@ -7,7 +7,7 @@ const { title, description, url, language, stars } = Astro.props;
         <h3>{title}</h3>
         <p>{description}</p>
         <div class="card-footer">
-            {language && <span class="language"><span class="language-color"></span>{language}</span>}
+            {language && <span class="language"><span class="language-color" style=`background-color: ${color}`></span>{language}</span>}
             {stars > 0 && <span class="stars">★ {stars}</span>}
         </div>
     </div>
@@ -59,7 +59,6 @@ const { title, description, url, language, stars } = Astro.props;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.8rem;
             color: #A1A1AA;
-
             .language {
                 display: flex;
                 align-items: center;

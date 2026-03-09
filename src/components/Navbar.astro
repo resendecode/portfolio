@@ -3,9 +3,8 @@
 ---
 <nav class="navbar">
         <div class="container">
-        <a href="/" class="logo">My Logo</a>
+        <a href="#top" id="home-link">Home</a>
         <ul class="nav-links">
-            <li><a href="/">Home</a></li>
             <li><a href="/src/components/AboutMe">About</a></li>
             <li><a href="/projects">Projects</a></li>
             <li><a href="/blog">Blog</a></li>
@@ -20,7 +19,8 @@
         font-size: 1.2rem;
         padding-inline: 10rem;
         padding-block: 2rem;
-        position: sticky;
+        //sticky ne marche pas
+        position: fixed;
         top: 0;
         z-index: 1000;
         backdrop-filter: blur(5px);
@@ -31,11 +31,7 @@
         justify-content: space-between;
         align-items: center;
     }
-    .logo {
-        color: white;
-        text-decoration: none;
-        font-size: 1.5rem;
-    }
+
     .nav-links {
         list-style: none;
         display: flex;
