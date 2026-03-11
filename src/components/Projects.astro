@@ -33,7 +33,7 @@ const repos = await response.json();
 const projects = Array.isArray(repos) ? repos
     .map((repo: Repository) => ({
         title: repo.name,
-        description: repo.description,
+        description: repo.description || '',
         url: repo.html_url,
         language: repo.language || 'Markdown', // Valeur par défaut si null
         stars: repo.stargazers_count,

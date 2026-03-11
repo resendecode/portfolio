@@ -1,9 +1,16 @@
 ---
-
 ---
+
 <nav class="navbar">
         <div class="container">
-        <a href="#top" id="home-link">Home</a>
+        <!-- Bouton Back to Top -->
+        <a href="#top" id="back-to-top" aria-label="Back to Top">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-up">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+        </a>
+
         <ul class="nav-links">
             <li><a href="/src/components/AboutMe">About</a></li>
             <li><a href="/projects">Projects</a></li>
@@ -19,17 +26,49 @@
         font-size: 1.2rem;
         padding-inline: 10rem;
         padding-block: 2rem;
-        //sticky ne marche pas
         position: fixed;
         top: 0;
+        left: 0;
+        width: 100%;
+        box-sizing: border-box;
         z-index: 1000;
         backdrop-filter: blur(5px);
-
     }
     .container {
         display: flex;
-        justify-content: space-between;
+        justify-content: flex-end; /* Alignement à droite puisque le lien Home de gauche est parti */
         align-items: center;
+    }
+
+    /* Style du bouton Back to Top */
+    #back-to-top {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        background-color: white;
+        border-radius: 50%;
+        width: 3rem;
+        height: 3rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: black; /* Couleur de la flèche */
+        text-decoration: none;
+
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease-in-out, transform 0.2s;
+        z-index: 1001; /* Au-dessus de la navbar (1000) */
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    #back-to-top:hover {
+        transform: scale(1.1);
+    }
+
+    #back-to-top.visible {
+        opacity: 1;
+        pointer-events: auto;
     }
 
     .nav-links {
@@ -49,10 +88,37 @@
         }
     }
     @media (max-width: 768px) {
-       .nav-links{
+        .navbar {
+            padding-inline: 2rem; /* Réduire le padding sur mobile */
+        }
+        .nav-links{
            display: none;
        }
 
 
     }
 </style>
+
+<script>
+    const backToTopButton = document.getElementById('back-to-top');
+
+    const toggleBackToTop = () => {
+        if (window.scrollY > 300) {
+            backToTopButton?.classList.add('visible');
+        } else {
+            backToTopButton?.classList.remove('visible');
+        }
+    };
+
+    window.addEventListener('scroll', toggleBackToTop);
+
+    // Smooth scroll au clic
+    backToTopButton?.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+</script>
+
