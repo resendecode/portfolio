@@ -48,6 +48,14 @@ const icons = [
             font-size: 1.5rem;
             margin-bottom: 1rem;
         }
+
+        @media (max-width: 768px) {
+            margin: 4rem 2rem;
+            p {
+                font-size: 1.2rem;
+                text-align: center;
+            }
+        }
     }
 
     .tech-icons {
@@ -58,6 +66,13 @@ const icons = [
         margin-bottom: 4rem;
         max-width: 500px;
         width: 100%;
+
+        @media (max-width: 768px) {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
 
         .tech-icon {
             margin: 0 auto;

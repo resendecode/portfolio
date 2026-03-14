@@ -85,6 +85,19 @@ const projects = Array.isArray(repos) ? repos
       margin-bottom: 4rem;
       text-align: center;
     }
+
+    @media (max-width: 768px) {
+      /*Mis en place pour éviter le débordement à cause du "width 100" */
+      box-sizing: border-box;
+        h2 {
+            font-size: 2rem;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+    }
   }
 
   .projects-grid {
