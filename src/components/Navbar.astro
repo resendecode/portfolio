@@ -1,16 +1,16 @@
 ---
 ---
 
+<!-- Bouton Back to Top déplacé hors de la navbar pour rester visible sur mobile -->
+<a href="#top" id="back-to-top" aria-label="Back to Top">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-up">
+        <line x1="12" y1="19" x2="12" y2="5"></line>
+        <polyline points="5 12 12 5 19 12"></polyline>
+    </svg>
+</a>
+
 <nav class="navbar">
         <div class="container">
-        <!-- Bouton Back to Top -->
-        <a href="#top" id="back-to-top" aria-label="Back to Top">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-up">
-                <line x1="12" y1="19" x2="12" y2="5"></line>
-                <polyline points="5 12 12 5 19 12"></polyline>
-            </svg>
-        </a>
-
         <ul class="nav-links">
             <li><a href="/src/components/AboutMe">About</a></li>
             <li><a href="/projects">Projects</a></li>
@@ -71,6 +71,15 @@
         pointer-events: auto;
     }
 
+    @media (max-width: 768px) {
+        #back-to-top {
+            bottom: 1.5rem;
+            right: 1.5rem; /* Plus proche du pouce */
+            width: 2.5rem;
+            height: 2.5rem;
+        }
+    }
+
     .nav-links {
         list-style: none;
         display: flex;
@@ -90,8 +99,8 @@
     @media (max-width: 768px) {
         .navbar {
             display: none;
-        }
 
+        }
 
     }
 </style>
@@ -118,4 +127,3 @@
         });
     });
 </script>
-
