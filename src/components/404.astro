@@ -1,0 +1,67 @@
+---
+---
+
+<div class="not-found">
+    <h1>404</h1>
+    <p>Oops! The page you're looking for doesn't exist.</p>
+    <a href={import.meta.env.BASE_URL}>GO BACK TO MAIN PAGE</a>
+</div>
+
+<style lang="scss">
+    .not-found {
+        height: 70vh; /* Takes up most of the screen */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-family: 'JetBrains Mono', monospace;
+        color: lightgray;
+        text-align: center;
+
+        h1 {
+            font-size: 8rem;
+            margin: 0;
+            background-image: linear-gradient(
+                            to right,
+                            #00ffff, /* cyan */
+                            #196dd4  /* bleu */
+            );
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-family: Ubuntu, monospace;
+            font-weight: 900;
+        }
+
+        p {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: lightgray;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 0.8rem 2rem;
+            border-radius: 15px;
+            border: 2px solid lightgray;
+            transition: background-color 0.3s ease, color 0.3s ease;
+
+            &:hover {
+                background-color: rgba(255, 255, 255, 0.1);
+            }
+        }
+    }
+
+    @media (max-width: 768px) {
+        .not-found {
+            h1 {
+                font-size: 5rem;
+            }
+            p {
+                font-size: 1.2rem;
+            }
+        }
+    }
+</style>
