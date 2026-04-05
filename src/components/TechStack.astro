@@ -34,6 +34,11 @@ const icons = [
     </p>
 </div>
 <style lang="scss">
+      /* Inverser les couleurs des logos blancs quand le thème est clair */
+      :global(html:not(.dark)) .tech-icon[alt="github"],
+      :global(html:not(.dark)) .tech-icon[alt="mysql"] {
+          filter: invert(1);
+      }
     .tech-stack {
         display: flex;
         flex-direction: column;
