@@ -1,4 +1,9 @@
 ---
+import { t, localePath, asset, type Lang } from "../i18n/ui";
+const { lang } = Astro.props as { lang: Lang };
+const txt = t(lang);
+const otherLang: Lang = lang === "fr" ? "en" : "fr";
+const cvHref = asset("cv/" + txt.cvFile);
 ---
 
 <!-- Bouton Back to Top déplacé hors de la navbar pour rester visible sur mobile -->
@@ -12,11 +17,12 @@
 <nav class="navbar">
         <div class="container">
         <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href={import.meta.env.BASE_URL + "/cv/CV_E.pdf"}>Resume</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <li><button id="themeToggle" aria-label="Toggle Dark Mode">
+            <li><a href="#about">{txt.nav.about}</a></li>
+            <li><a href="#projects">{txt.nav.projects}</a></li>
+            <li><a href={cvHref}>{txt.nav.cv}</a></li>
+            <li><a href="#contact">{txt.nav.contact}</a></li>
+            <li><a class="lang-switch" href={localePath(otherLang)} hreflang={otherLang} lang={otherLang} aria-label={txt.nav.lang}>{otherLang.toUpperCase()}</a></li>
+            <li><button id="themeToggle" aria-label={txt.nav.theme}>
                 <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="5"></circle>
                     <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -114,6 +120,14 @@
         }
     }
     
+    .lang-switch {
+        font-weight: bold;
+        border: 1px solid var(--border-color);
+        border-radius: 0.4rem;
+        padding: 0.1rem 0.5rem;
+        font-size: 0.9rem;
+    }
+
     #themeToggle {
         background: none;
         border: none;
