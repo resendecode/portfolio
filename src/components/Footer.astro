@@ -1,12 +1,15 @@
 ---
+import { t, type Lang } from "../i18n/ui";
+const { lang } = Astro.props as { lang: Lang };
+const txt = t(lang).footer;
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="footer-content">
-    <p>© {year} Portfolio. Tous droits réservés.</p>
+    <p>© {year} {txt.rights}</p>
     <p class="powered-by">
-      Powered by
+      {txt.powered}
       <a href="https://astro.build/" target="_blank" rel="noopener noreferrer">Astro</a>
     </p>
   </div>

@@ -1,17 +1,29 @@
 ---
-const { title, description, url, language, stars, color = '#ffff00' } = Astro.props;
+interface Props {
+    title: string;
+    description: string;
+    url?: string;
+    tags: string[];
+    featured?: boolean;
+    privateLabel: string;
+}
+const { title, description, url, tags, featured = false, privateLabel } = Astro.props;
+const Tag = url ? 'a' : 'div';
+const linkAttrs = url ? { href: url, target: '_blank', rel: 'noopener noreferrer' } : {};
 ---
 
-<a href={url} target="_blank" rel="noopener noreferrer" class="card">
+<Tag {...linkAttrs} class:list={["card", { featured }]}>
     <div class="card-content">
         <h3>{title}</h3>
         <p>{description}</p>
         <div class="card-footer">
-            {language && <span class="language"><span class="language-color" style=`background-color: ${color}`></span>{language}</span>}
-            {stars > 0 && <span class="stars">★ {stars}</span>}
+            <ul class="tags">
+                {tags.map(tag => <li>{tag}</li>)}
+            </ul>
+            {!url && <span class="private">🔒 {privateLabel}</span>}
         </div>
     </div>
-</a>
+</Tag>
 
 <style lang="scss">
     .card {
@@ -19,17 +31,23 @@ const { title, description, url, language, stars, color = '#ffff00' } = Astro.pr
         color: inherit;
         background-color: var(--card-bg);
         border: 1px solid var(--border-color);
-        border-radius: 1rem; /* More rounded corners */
+        border-radius: 1rem;
         padding: 1.5rem;
         transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.3s ease;
         display: flex;
         flex-direction: column;
-        justify-content: space-between; /* Space out content nicely */
+        justify-content: space-between;
         height: 100%;
+        box-sizing: border-box;
 
         &:hover {
             transform: translateY(-5px);
             border-color: var(--text-color);
+        }
+
+        &.featured {
+            border-color: #196dd4;
+            p { line-clamp: unset; -webkit-line-clamp: unset; }
         }
 
         .card-content {
@@ -51,32 +69,36 @@ const { title, description, url, language, stars, color = '#ffff00' } = Astro.pr
             font-size: 0.9rem;
             color: var(--text-muted);
             margin-bottom: 1.5rem;
-            flex-grow: 1; /* Pushes footer to bottom */
+            flex-grow: 1;
             overflow: hidden;
             display: -webkit-box;
-            line-clamp: 3;
-            -webkit-line-clamp: 3; /* Limit description lines */
+            line-clamp: 4;
+            -webkit-line-clamp: 4;
             -webkit-box-orient: vertical;
         }
 
         .card-footer {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
+            flex-direction: column;
+            gap: 0.75rem;
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.8rem;
             color: var(--text-muted);
-            .language {
+
+            .tags {
+                list-style: none;
+                margin: 0;
+                padding: 0;
                 display: flex;
-                align-items: center;
-                gap: 0.5rem;
-                .language-color {
-                    width: 0.75rem;
-                    height: 0.75rem;
-                    border-radius: 50%;
-                    background-color: #EAB308; /* Example color, could be dynamic prop */
+                flex-wrap: wrap;
+                gap: 0.4rem;
+                li {
+                    border: 1px solid var(--border-color);
+                    border-radius: 999px;
+                    padding: 0.15rem 0.6rem;
                 }
             }
+            .private { color: var(--text-muted); }
         }
     }
 </style>

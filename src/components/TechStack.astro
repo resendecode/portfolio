@@ -1,42 +1,47 @@
 ---
+import { t, asset, type Lang } from "../i18n/ui";
+const { lang } = Astro.props as { lang: Lang };
+const txt = t(lang).stack;
+
+// Fichiers dans public/icons/. `invert` : logo monochrome sombre, à inverser en thème sombre.
 const icons = [
-    { src: '/icons/typescript.svg', alt: 'typescript' },
-    { src: '/icons/angular.svg', alt: 'angular' },
-    { src: '/icons/java.svg', alt: 'java' },
-    { src: '/icons/springboot.svg', alt: 'springboot' },
-    { src: '/icons/astro.svg', alt: 'astro' },
-    { src: '/icons/mysql.svg', alt: 'mysql' },
-    { src: '/icons/mongodb.svg', alt: 'mongodb' },
-    { src: '/icons/docker.svg', alt: 'docker' },
-    { src: '/icons/gcp.svg', alt: 'google cloud platform' },
-    { src: '/icons/gitlab.svg', alt: 'gitlab' },
-    { src: '/icons/github.svg', alt: 'github' },
-    { src: '/icons/vim.svg', alt: 'vim' },
+    { src: 'java.svg', alt: 'Java' },
+    { src: 'springboot.svg', alt: 'Spring Boot' },
+    { src: 'postgresql.svg', alt: 'PostgreSQL' },
+    { src: 'flyway.svg', alt: 'Flyway' },
+    { src: 'typescript.svg', alt: 'TypeScript' },
+    { src: 'angular.svg', alt: 'Angular' },
+    { src: 'jest.svg', alt: 'Jest' },
+    { src: 'astro.svg', alt: 'Astro' },
+    { src: 'docker.svg', alt: 'Docker' },
+    { src: 'githubactions.svg', alt: 'GitHub Actions' },
+    { src: 'caddy.svg', alt: 'Caddy' },
+    { src: 'nginx.svg', alt: 'nginx' },
+    { src: 'cloudflare.svg', alt: 'Cloudflare' },
+    { src: 'linux.svg', alt: 'Linux' },
+    { src: 'mysql.svg', alt: 'MySQL', invert: true },
+    { src: 'github.svg', alt: 'GitHub', invert: true },
 ];
 ---
-<div class="tech-stack">
-    <h2>My Tech Stack</h2>
-    <p>
-        These are some of the technologies I'm currently most proficient with.
-    </p>
+<div class="tech-stack" id="stack">
+    <h2>{txt.title}</h2>
+    <p>{txt.intro}</p>
 
     <div class="tech-icons">
         {icons.map(icon => (
-            <img class="tech-icon"
-                 src={`${import.meta.env.BASE_URL}${icon.src}`}
+            <img class:list={["tech-icon", { invert: icon.invert }]}
+                 src={asset("icons/" + icon.src)}
                  alt={icon.alt}
+                 title={icon.alt}
+                 loading="lazy"
             />
-        ))
-        }
+        ))}
     </div>
-    <p>
-        As I get more experience, more will be added soon!
-    </p>
+    <p>{txt.outro}</p>
 </div>
 <style lang="scss">
       /* Inverser les couleurs des logos blancs quand le thème est clair */
-      :global(html:not(.dark)) .tech-icon[alt="github"],
-      :global(html:not(.dark)) .tech-icon[alt="mysql"] {
+      :global(html:not(.dark)) .tech-icon.invert {
           filter: invert(1);
       }
     .tech-stack {
@@ -69,11 +74,11 @@ const icons = [
 
     .tech-icons {
         display: grid;
-        grid-template-columns: repeat(4, 2fr);
+        grid-template-columns: repeat(4, 1fr);
         gap: 2rem;
         margin-top: 4rem;
         margin-bottom: 4rem;
-        max-width: 500px;
+        max-width: 640px;
         width: 100%;
 
         @media (max-width: 768px) {

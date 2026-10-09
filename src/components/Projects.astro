@@ -1,64 +1,25 @@
 ---
 import ProjectCard from './ProjectCard.astro';
-
-// Définition de l'interface pour le typage des repos (optionnel mais recommandé)
-interface Repository {
-    name: string;
-    description: string;
-    html_url: string;
-    language: string;
-    stargazers_count: number;
-    fork: boolean;
-}
-
-// Dictionnaire de couleurs pour les langages GitHub
-const languageColors: Record<string, string> = {
-    TypeScript: '#3178C6',
-    JavaScript: '#F7DF1E',
-    Java: '#B07219',
-    Python: '#3572A5',
-    HTML: '#E34C26',
-    CSS: '#563D7C',
-    Vue: '#41B883',
-    Astro: '#FF5D01',
-    Shell: '#89e051',
-    // Ajoutez d'autres langages si nécessaire
-};
-// Récupération des données depuis l'API GitHub
-const response = await fetch('https://api.github.com/users/resendecode/repos?sort=updated&per_page=6');
-const repos = await response.json();
-
-// Filtrer (par exemple exclure les forks si nécessaire) et mapper les données
-// Note : Vérifiez que "repos" est bien un tableau avant de faire un map pour éviter les erreurs d'API
-const projects = Array.isArray(repos) ? repos
-    .map((repo: Repository) => ({
-        title: repo.name,
-        description: repo.description || '',
-        url: repo.html_url,
-        language: repo.language || 'Markdown', // Valeur par défaut si null
-        stars: repo.stargazers_count,
-        color: languageColors[repo.language] || '#8b949e'
-
-    })) : [];
+import { t, type Lang } from "../i18n/ui";
+const { lang } = Astro.props as { lang: Lang };
+const txt = t(lang).projects;
 ---
-
 <div class="projects-container" id="projects">
-    <h2>Projects</h2>
-    <p>Here are some of the projects I took part in:</p>
+    <h2>{txt.title}</h2>
+    <p>{txt.intro}</p>
     <div class="projects-grid">
-        {projects.length > 0 ? projects.map((project: any) => (
-                <ProjectCard
-                        title={project.title}
-                        description={project.description}
-                        url={project.url}
-                        language={project.language}
-                        stars={project.stars}
-                        color={project.color}
-                />
-        )) : <p>Loading projects or API rate limit reached...</p>}
+        {txt.list.map(project => (
+            <ProjectCard
+                title={project.title}
+                description={project.description}
+                url={project.url}
+                tags={project.tags}
+                featured={project.featured}
+                privateLabel={txt.private}
+            />
+        ))}
     </div>
 </div>
-
 <style lang="scss">
   .projects-container {
     /* Fix centering issues */
@@ -101,6 +62,7 @@ const projects = Array.isArray(repos) ? repos
   }
 
   .projects-grid {
+    :global(.card.featured) { grid-column: 1 / -1; }
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     /* Adjust space between rows and columns */
