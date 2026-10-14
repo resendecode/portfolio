@@ -52,6 +52,12 @@ const fr = {
                 tags: ['Java', 'Spring Boot', 'Angular', 'PostgreSQL', 'Docker', 'Cloudflare'],
             },
             {
+                title: 'spring-jwt-refresh-cookie',
+                description: "Le mécanisme d'authentification de Gecko, réécrit de zéro pour pouvoir le montrer : access token JWT de courte durée, refresh token rotatif en cookie HttpOnly, détection de réutilisation. Tests d'intégration sur PostgreSQL avec Testcontainers, CI GitHub Actions.",
+                url: 'https://github.com/resendecode/spring-jwt-refresh-cookie',
+                tags: ['Java', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'Testcontainers'],
+            },
+            {
                 title: 'SocioPulse',
                 description: 'Projet tuteuré avec Capgemini : réseau social reliant développeurs locaux et responsables de communauté, authentification et déploiement Docker compris.',
                 url: 'https://github.com/resendecode/2025_SocioPulse',
@@ -131,6 +137,12 @@ const en: typeof fr = {
                 title: 'Gecko — Digital Asset Management for 3D renders',
                 description: 'SaaS platform built single-handedly at UPDAT3D (April – September 2026): a major watch brand browses its render catalogues, approves versions and leaves feedback right on the image. Spring Boot 4 / Java 25 API, Angular 21 SPA, PostgreSQL, Cloudflare R2 with pre-signed URL uploads, JWT with rotating refresh token, VPS deployment with Docker Compose, Caddy and GitHub Actions CI. In production since August 2026.',
                 tags: ['Java', 'Spring Boot', 'Angular', 'PostgreSQL', 'Docker', 'Cloudflare'],
+            },
+            {
+                title: 'spring-jwt-refresh-cookie',
+                description: "Gecko's authentication scheme, rewritten from scratch so I can show it: short-lived JWT access token, rotating refresh token in an HttpOnly cookie, reuse detection. Integration tests on PostgreSQL with Testcontainers, GitHub Actions CI.",
+                url: 'https://github.com/resendecode/spring-jwt-refresh-cookie',
+                tags: ['Java', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'Testcontainers'],
             },
             {
                 title: 'SocioPulse',
