@@ -29,7 +29,7 @@ const fr = {
     about: {
         title: 'À propos',
         p: [
-            "Je sors d'un Master Technologies Internet (UPPA, Pau) et de six mois comme seul développeur d'UPDAT3D, un studio de rendu 3D pour l'horlogerie : j'y ai remplacé une application vitrine par une vraie plateforme SaaS, de la première ligne de code à la mise en production.",
+            "Je sors d'un Master Technologies Internet (UPPA, Pau) et de six mois comme seul développeur d'UPDAT3D, un studio de rendu 3D pour l'horlogerie : j'y ai construit la plateforme SaaS destinée à remplacer leur application vitrine, de la première ligne de code à la mise en production.",
             "J'aime les architectures qu'on comprend encore six mois plus tard, les tests qui tournent sur une vraie base de données et les déploiements sans surprise.",
             "Je cherche mon premier poste de développeur full stack ou backend, en télétravail ou partout en France. Je parle portugais, français, anglais et espagnol.",
             'En dehors du code : musculation, jeux de stratégie en temps réel, musique expérimentale et danse.',
@@ -48,7 +48,7 @@ const fr = {
             {
                 featured: true,
                 title: 'Gecko — Digital Asset Management pour rendus 3D',
-                description: "Plateforme SaaS construite seul chez UPDAT3D (avril – septembre 2026) : une grande marque horlogère y parcourt ses catalogues de rendus, approuve les versions et laisse ses retours directement sur l'image. API Spring Boot 4 / Java 25, SPA Angular 21, PostgreSQL, Cloudflare R2 avec upload par URL pré-signée, JWT à refresh token rotatif, déploiement VPS avec Docker Compose, Caddy et CI GitHub Actions. En production depuis août 2026.",
+                description: "Plateforme SaaS construite seul chez UPDAT3D (avril – septembre 2026), conçue pour qu'une grande marque horlogère y parcoure ses catalogues de rendus, approuve les versions et laisse ses retours directement sur l'image. API Spring Boot 4 / Java 25, SPA Angular 21, PostgreSQL, Cloudflare R2 avec upload par URL pré-signée, JWT à refresh token rotatif, déploiement VPS avec Docker Compose, Caddy et CI GitHub Actions. Déployée en production en août 2026.",
                 tags: ['Java', 'Spring Boot', 'Angular', 'PostgreSQL', 'Docker', 'Cloudflare'],
             },
             {
@@ -116,7 +116,7 @@ const en: typeof fr = {
     about: {
         title: 'About me',
         p: [
-            "I just finished a Master's in Internet Technologies (UPPA, Pau) and six months as the only developer at UPDAT3D, a 3D rendering studio for the watch industry, where I replaced a showcase app with a real SaaS platform, from the first line of code to production.",
+            "I just finished a Master's in Internet Technologies (UPPA, Pau) and six months as the only developer at UPDAT3D, a 3D rendering studio for the watch industry, where I built the SaaS platform meant to replace their showcase app, from the first line of code to production.",
             'I like architectures you can still understand six months later, tests that run against a real database, and boring deployments.',
             "I'm looking for my first full-stack or backend position, remote or anywhere in France. I speak Portuguese, French, English and Spanish.",
             'Outside of code: weight training, real-time strategy games, experimental music and dancing.',
@@ -135,7 +135,7 @@ const en: typeof fr = {
             {
                 featured: true,
                 title: 'Gecko — Digital Asset Management for 3D renders',
-                description: 'SaaS platform built single-handedly at UPDAT3D (April – September 2026): a major watch brand browses its render catalogues, approves versions and leaves feedback right on the image. Spring Boot 4 / Java 25 API, Angular 21 SPA, PostgreSQL, Cloudflare R2 with pre-signed URL uploads, JWT with rotating refresh token, VPS deployment with Docker Compose, Caddy and GitHub Actions CI. In production since August 2026.',
+                description: 'SaaS platform built single-handedly at UPDAT3D (April – September 2026), designed for a major watch brand to browse its render catalogues, approve versions and leave feedback right on the image. Spring Boot 4 / Java 25 API, Angular 21 SPA, PostgreSQL, Cloudflare R2 with pre-signed URL uploads, JWT with rotating refresh token, VPS deployment with Docker Compose, Caddy and GitHub Actions CI. Deployed to production in August 2026.',
                 tags: ['Java', 'Spring Boot', 'Angular', 'PostgreSQL', 'Docker', 'Cloudflare'],
             },
             {
