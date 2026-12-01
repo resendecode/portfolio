@@ -1,0 +1,73 @@
+---
+// Squelette commun à toutes les pages : <head>, polices, thème et styles globaux.
+// Les balises SEO propres à une page passent par le slot "head".
+import "@fontsource/jetbrains-mono/latin-400.css";
+import "@fontsource/jetbrains-mono/latin-700.css";
+import "@fontsource/ubuntu/latin-700.css";
+import "@fontsource/noto-sans/latin-400.css";
+import type { Lang } from "../i18n/ui";
+
+interface Props {
+    lang: Lang;
+    title: string;
+    noindex?: boolean;
+}
+const { lang, title, noindex = false } = Astro.props;
+---
+<html lang={lang}>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex" />}
+    <slot name="head" />
+    <link rel="icon" type="image/svg+xml" href={import.meta.env.BASE_URL + "favicon.svg"} />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Appliqué avant le premier rendu pour éviter le clignotement du thème -->
+    <script is:inline>
+        const isPhone = window.matchMedia('(max-width: 768px)').matches;
+        // Téléphone : toujours sombre. Ordinateur : choix enregistré, sombre par défaut.
+        const theme = isPhone ? 'dark' : (localStorage.getItem('theme') || 'dark');
+        document.documentElement.classList.toggle('dark', theme !== 'light');
+        if (!isPhone) localStorage.setItem('theme', theme);
+    </script>
+</head>
+<body>
+    <slot />
+</body>
+</html>
+
+<style lang="scss" is:global>
+    :root {
+        --bg-color: #ffffff;
+        --text-color: #18181B;
+        --text-muted: #52525b;
+        --card-bg: #f4f4f5;
+        --border-color: #e4e4e7;
+    }
+
+    html.dark {
+        --bg-color: #18181B;
+        --text-color: #ffffff;
+        --text-muted: lightgray;
+        --card-bg: #27272A;
+        --border-color: #3f3f46;
+    }
+
+    html,
+    body {
+        display: flex;
+        flex-direction: column;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    * {
+        font-family: 'JetBrains Mono', 'Noto Sans', monospace, sans-serif;
+    }
+</style>

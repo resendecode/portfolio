@@ -1,4 +1,6 @@
 ---
+import { getImage } from "astro:assets";
+import Base from "./Base.astro";
 import Navbar from "../components/Navbar.astro";
 import Hero from "../components/Hero.astro";
 import Footer from "../components/Footer.astro";
@@ -6,83 +8,40 @@ import AboutMe from "../components/AboutMe.astro";
 import TechStack from "../components/TechStack.astro";
 import Projects from "../components/Projects.astro";
 import Contact from "../components/Contact.astro";
-import { t, localePath, asset, type Lang } from "../i18n/ui";
+import photo from "../assets/photo.png";
+import { t, localePath, type Lang } from "../i18n/ui";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const txt = t(lang);
 const site = "https://resendecode.github.io";
-const photo = asset("photo.png");
+// Aperçu LinkedIn / réseaux : JPEG léger plutôt que le PNG d'origine
+const ogImage = site + (await getImage({ src: photo, width: 600, format: "jpg" })).src;
 ---
-<html lang={lang}>
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    
-    <!-- Meta SEO & OpenGraph -->
-    <title>{txt.meta.title}</title>
-    <meta name="description" content={txt.meta.description} />
-    <meta name="author" content="Gabriel Resende" />
-    <link rel="canonical" href={site + localePath(lang)} />
-    <link rel="alternate" hreflang="fr" href={site + localePath("fr")} />
-    <link rel="alternate" hreflang="en" href={site + localePath("en")} />
-    <link rel="alternate" hreflang="x-default" href={site + localePath("fr")} />
+<Base lang={lang} title={txt.meta.title}>
+    <Fragment slot="head">
+        <meta name="description" content={txt.meta.description} />
+        <meta name="author" content="Gabriel Resende" />
+        <link rel="canonical" href={site + localePath(lang)} />
+        <link rel="alternate" hreflang="fr" href={site + localePath("fr")} />
+        <link rel="alternate" hreflang="en" href={site + localePath("en")} />
+        <link rel="alternate" hreflang="x-default" href={site + localePath("fr")} />
 
-    <!-- OpenGraph (LinkedIn, Facebook, Discord, etc.) -->
-    <meta property="og:title" content={txt.meta.title} />
-    <meta property="og:description" content={txt.meta.description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content={site + photo} />
-    <meta property="og:url" content={site + localePath(lang)} />
-    <meta property="og:locale" content={lang === "fr" ? "fr_FR" : "en_GB"} />
+        <!-- OpenGraph (LinkedIn, Facebook, Discord, etc.) -->
+        <meta property="og:title" content={txt.meta.title} />
+        <meta property="og:description" content={txt.meta.description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:url" content={site + localePath(lang)} />
+        <meta property="og:locale" content={lang === "fr" ? "fr_FR" : "en_GB"} />
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content={txt.meta.title} />
-    <meta name="twitter:description" content={txt.meta.description} />
-    <meta name="twitter:image" content={site + photo} />
+        <!-- Twitter Card -->
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content={txt.meta.title} />
+        <meta name="twitter:description" content={txt.meta.description} />
+        <meta name="twitter:image" content={ogImage} />
+    </Fragment>
 
-    <link rel="icon" type="image/svg+xml" href={import.meta.env.BASE_URL + "favicon.svg"} />
-    <meta name="generator" content={Astro.generator} />
-    
-    <!-- Script pour éviter le clignotement du thème (FOUC) -->
-    <!-- Script pour la gestion du thème -->
-    <script is:inline>
-        const theme = (() => {
-            // 1. Forcer le thème sombre sur les écrans de téléphone (largeur <= 768px)
-            if (typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches) {
-                return 'dark';
-            }
-
-            // 2. Vérifier si l'utilisateur a déjà choisi un thème sur son ordinateur
-            if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-                return localStorage.getItem('theme');
-            }
-
-            // 3. (Optionnel) Vous pouvez toujours respecter les préférences système si le système force le blanc,
-            // mais pour que le DEFAUT soit sombre, on retourne juste 'dark' à la fin.
-            // Si vous voulez respecter le mode clair de l'OS bureau, décommentez la ligne ci-dessous :
-            // if (window.matchMedia('(prefers-color-scheme: light)').matches) return 'light';
-
-            // 4. Mode sombre par défaut pour le reste (ordinateur sans préférence)
-            return 'dark';
-        })();
-
-        // Application du thème
-        if (theme === 'light') {
-            document.documentElement.classList.remove('dark');
-        } else {
-            document.documentElement.classList.add('dark');
-        }
-
-        // Sauvegarde uniquement si on n'est pas sur un mobile forcé
-        if (typeof window !== 'undefined' && !window.matchMedia('(max-width: 768px)').matches) {
-            window.localStorage.setItem('theme', theme);
-        }
-    </script>
-
-</head>
-<body>
     <Navbar lang={lang} />
     <div id="top"></div>
     <Hero lang={lang} />
@@ -91,40 +50,4 @@ const photo = asset("photo.png");
     <Projects lang={lang} />
     <Contact lang={lang} />
     <Footer lang={lang} />
-</body>
-
-</html>
-
-<style lang="scss" is:global>
-    :root {
-        --bg-color: #ffffff;
-        --text-color: #18181B;
-        --text-muted: #52525b;
-        --card-bg: #f4f4f5;
-        --border-color: #e4e4e7;
-    }
-    
-    html.dark {
-        --bg-color: #18181B;
-        --text-color: #ffffff;
-        --text-muted: lightgray;
-        --card-bg: #27272A;
-        --border-color: #3f3f46;
-    }
-
-    html,
-    body {
-        display: flex;
-        flex-direction: column;
-        background-color: var(--bg-color);
-        color: var(--text-color);
-        margin: 0;
-        width: 100%;
-        height: 100%;
-        transition: background-color 0.3s ease, color 0.3s ease;
-    }
-    
-    * {
-        font-family: 'JetBrains Mono', 'Noto Sans', monospace, sans-serif;
-    }
-</style>
+</Base>

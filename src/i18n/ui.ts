@@ -187,12 +187,6 @@ const en: typeof fr = {
 
 export const ui = { fr, en } as const;
 
-export function getLangFromUrl(url: URL): Lang {
-    const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-    const seg = url.pathname.slice(base.length).split('/')[1];
-    return seg in languages ? (seg as Lang) : defaultLang;
-}
-
 export function t(lang: Lang) {
     return ui[lang];
 }

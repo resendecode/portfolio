@@ -4,6 +4,8 @@ const { lang } = Astro.props as { lang: Lang };
 const txt = t(lang);
 const otherLang: Lang = lang === "fr" ? "en" : "fr";
 const cvHref = asset("cv/" + txt.cvFile);
+// Liens absolus vers l'accueil : ils marchent aussi depuis la page 404
+const home = localePath(lang);
 ---
 
 <!-- Bouton Back to Top déplacé hors de la navbar pour rester visible sur mobile -->
@@ -17,10 +19,10 @@ const cvHref = asset("cv/" + txt.cvFile);
 <nav class="navbar">
         <div class="container">
         <ul class="nav-links">
-            <li><a href="#about">{txt.nav.about}</a></li>
-            <li><a href="#projects">{txt.nav.projects}</a></li>
+            <li><a href={home + "#about"}>{txt.nav.about}</a></li>
+            <li><a href={home + "#projects"}>{txt.nav.projects}</a></li>
             <li><a href={cvHref}>{txt.nav.cv}</a></li>
-            <li><a href="#contact">{txt.nav.contact}</a></li>
+            <li><a href={home + "#contact"}>{txt.nav.contact}</a></li>
             <li><a class="lang-switch" href={localePath(otherLang)} hreflang={otherLang} lang={otherLang} aria-label={txt.nav.lang}>{otherLang.toUpperCase()}</a></li>
             <li><button id="themeToggle" aria-label={txt.nav.theme}>
                 <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -161,12 +163,29 @@ const cvHref = asset("cv/" + txt.cvFile);
         display: none;
     }
 
+    /* Mobile : barre compacte (au lieu de la masquer) pour garder le CV et le changement de langue */
     @media (max-width: 768px) {
         .navbar {
-            display: none;
-
+            font-size: 0.85rem;
+            padding-inline: 0.5rem;
+            padding-block: 0.25rem;
         }
-
+        .container {
+            justify-content: center;
+        }
+        .nav-links {
+            padding: 0;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .lang-switch {
+            font-size: 0.8rem;
+        }
+        /* Le thème est forcé en sombre sur téléphone : le bouton n'y servirait à rien */
+        #themeToggle {
+            display: none;
+        }
     }
 </style>
 
