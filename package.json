@@ -9,9 +9,9 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "5.15.9"
+    "astro": "^7.4.13"
   },
   "devDependencies": {
-    "sass": "^1.90.0"
+    "sass": "^1.108.2"
   }
 }
